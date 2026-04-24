@@ -13,14 +13,14 @@ class VideoSerializer(serializers.ModelSerializer):
     def get_is_liked(self, obj):
         request = self.context.get('request')
         if request and request.user.is_authenticated:
-            return Like.objects.filter(user=request.user, video=obj).exists()
+            return Like.objects.filter(users=request.user, videos=obj).exists()
         return False
 
 class LikeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Like
-        fields = ['id', 'user', 'video', 'created_at']
-        read_only_fields = ['id', 'created_at', 'user']
+        fields = ['id', 'users', 'videos', 'created_at']
+        read_only_fields = ['id', 'created_at', 'users']
 
 class ViewsSerializer(serializers.ModelSerializer):
     class Meta:
